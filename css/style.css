@@ -74,7 +74,7 @@ body::before{
 
     border-bottom:1px solid rgba(255,255,255,.05);
 
-    z-index:1000;
+    z-index:9999;
 
 }
 
@@ -224,7 +224,7 @@ body::before{
 
     position:relative;
 
-    padding:0 10%;
+    padding:100px 10% 40px;
 
     overflow:hidden;
 
@@ -1937,5 +1937,533 @@ grid-template-columns:1fr 1fr;
 grid-template-columns:1fr;
 
 }
+
+}
+
+/*=====================================
+PACKAGES PAGE
+=====================================*/
+
+.package-hero{
+    min-height:85vh;
+}
+
+.package-hero .hero-content{
+    max-width:800px;
+}
+
+.package-contact{
+    padding:50px 8%;
+    background:#0a0a0a;
+}
+
+.package-contact-card{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+    padding:25px 35px;
+    background:#111;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+.package-contact-card div{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#fff;
+    font-weight:500;
+}
+
+.package-contact-card i{
+    color:#D71920;
+    font-size:20px;
+}
+
+/*============================*/
+
+.packages-section{
+
+    padding:120px 10%;
+
+}
+
+.package-section{
+
+    max-width:1100px;
+
+    margin:0 auto 120px;
+
+    padding:60px;
+
+    background:#111;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.package-section:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#D71920;
+
+    box-shadow:0 20px 50px rgba(215,25,32,.18);
+
+}
+
+.package-header h2{
+
+    font-size:42px;
+
+    margin:20px 0;
+
+}
+
+.package-subtitle{
+
+    max-width:700px;
+
+    margin:0 auto;
+
+    color:#bdbdbd;
+
+    line-height:1.8;
+
+    font-size:17px;
+
+}
+
+.package-badge{
+
+    display:inline-block;
+
+    padding:8px 22px;
+
+    border-radius:40px;
+
+    background:#D71920;
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.package-tag{
+
+    display:inline-block;
+
+    margin-bottom:20px;
+
+    padding:8px 20px;
+
+    background:#fff;
+
+    color:#111;
+
+    border-radius:40px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+.package-price{
+
+    margin:45px 0;
+
+    font-size:64px;
+
+    font-weight:900;
+
+    color:#D71920;
+
+}
+
+.package-divider{
+
+    width:120px;
+
+    height:4px;
+
+    background:#D71920;
+
+    margin:0 auto 50px;
+
+    border-radius:50px;
+
+}
+
+.package-content{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:60px;
+
+    text-align:left;
+
+}
+
+.package-column h3{
+
+    color:#D71920;
+
+    margin-bottom:20px;
+
+    font-size:22px;
+
+}
+
+.package-column ul{
+
+    list-style:none;
+
+    padding:0;
+
+}
+
+.package-column li{
+
+    position:relative;
+
+    padding-left:24px;
+
+    margin-bottom:12px;
+
+    color:#ddd;
+
+    line-height:1.7;
+
+}
+
+.package-column li::before{
+
+    content:"✓";
+
+    position:absolute;
+
+    left:0;
+
+    color:#D71920;
+
+    font-weight:700;
+
+}
+
+.package-section .btn{
+
+    margin-top:50px;
+
+}
+
+/* Featured Package */
+
+.featured-package{
+
+    border:2px solid #D71920;
+
+    box-shadow:0 20px 60px rgba(215,25,32,.25);
+
+}
+
+/*============================*/
+
+@media(max-width:991px){
+
+    .package-content{
+
+        grid-template-columns:1fr;
+
+        gap:40px;
+
+    }
+
+    .package-section{
+
+        padding:45px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .package-section{
+
+        padding:35px 25px;
+
+        margin-bottom:70px;
+
+    }
+
+    .package-header h2{
+
+        font-size:30px;
+
+    }
+
+    .package-price{
+
+        font-size:48px;
+
+    }
+
+    .package-contact-card{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .packages-section{
+
+        padding:80px 6%;
+
+    }
+
+    .package-price{
+
+        font-size:40px;
+
+    }
+
+    .package-header h2{
+
+        font-size:26px;
+
+    }
+
+    .package-subtitle{
+
+        font-size:15px;
+
+    }
+
+}
+/*==========================
+NAVBAR DROPDOWN
+==========================*/
+
+.dropdown{
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+
+
+/* Main Packages Link */
+
+.dropdown > a{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+
+/* Arrow Button */
+
+.dropdown-toggle{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;
+    height:22px;
+    margin-left:3px;
+    cursor:pointer;
+}
+
+
+.dropdown-toggle i{
+    font-size:12px;
+    transition:.3s ease;
+}
+
+
+/* Rotate Arrow */
+
+.dropdown:hover .dropdown-toggle i,
+.dropdown.active .dropdown-toggle i{
+    transform:rotate(180deg);
+}
+
+
+
+/*==========================
+DROPDOWN MENU
+==========================*/
+
+.dropdown-menu{
+
+    position:absolute;
+
+    top:110%;
+    left:0;
+
+    width:200px;
+
+    display:flex;
+    flex-direction:column;
+
+    background:#111;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:12px;
+
+
+    /* Smaller spacing */
+    padding:8px 0;
+
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateY(10px);
+
+    transition:.3s ease;
+
+
+    z-index:9999;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+
+
+/* Desktop Hover */
+
+@media (min-width:993px){
+
+    .dropdown:hover .dropdown-menu{
+
+        opacity:1;
+
+        visibility:visible;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* Mobile Click */
+
+.dropdown.active .dropdown-menu{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+
+
+/*==========================
+DROPDOWN ITEMS
+==========================*/
+
+
+.dropdown-menu li{
+
+    list-style:none;
+
+    width:100%;
+
+}
+
+
+
+.dropdown-menu li a{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center; /* Centers text horizontally */
+
+    text-align:center; /* Ensures text alignment */
+
+
+    width:100%;
+
+
+    padding:10px 18px;
+
+
+    color:#fff !important;
+
+    font-size:16px;
+
+
+    text-decoration:none;
+
+
+    background:transparent;
+
+
+    transition:.25s ease;
+
+
+    box-sizing:border-box;
+
+}
+
+
+
+/* Hover Fix */
+
+.dropdown-menu li a:hover{
+
+    background:#D71920;
+
+
+    color:white !important;
+
+
+    padding-left:22px;
+
+}
+
+
+
+/* Active Page */
+
+.dropdown-menu li a.active{
+
+    background:#D71920;
+
+    color:white !important;
 
 }

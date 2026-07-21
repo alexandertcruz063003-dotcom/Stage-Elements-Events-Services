@@ -276,3 +276,86 @@ topButton.onclick=()=>{
     });
 
 };
+
+/*=====================================
+PACKAGE NAVIGATION
+=====================================*/
+
+const dropdown = document.querySelector(".dropdown");
+const dropdownToggle = document.querySelector(".dropdown-toggle");
+const dropdownMenu = document.querySelector(".dropdown-menu");
+
+if (dropdown && dropdownToggle && dropdownMenu) {
+
+    // Mobile / Tablet Toggle
+    dropdownToggle.addEventListener("click", function (e) {
+
+        if (window.innerWidth <= 992) {
+
+            e.stopPropagation();
+
+            dropdown.classList.toggle("active");
+
+        }
+
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", function (e) {
+
+        if (!dropdown.contains(e.target)) {
+
+            dropdown.classList.remove("active");
+
+        }
+
+    });
+
+}
+
+/*=====================================
+ACTIVE PACKAGE HIGHLIGHT
+=====================================*/
+
+const packageSections = document.querySelectorAll(".package-section");
+const packageLinks = document.querySelectorAll(".dropdown-menu a");
+
+if (packageSections.length && packageLinks.length) {
+
+    const packageObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                packageLinks.forEach(link => {
+
+                    link.classList.remove("active");
+
+                    const href = link.getAttribute("href");
+
+                    if (href && href.includes(entry.target.id)) {
+
+                        link.classList.add("active");
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    }, {
+
+        threshold: 0.45
+
+    });
+
+    packageSections.forEach(section => {
+
+        packageObserver.observe(section);
+
+    });
+
+}
