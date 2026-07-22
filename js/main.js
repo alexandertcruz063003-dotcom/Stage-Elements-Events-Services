@@ -156,10 +156,20 @@ function closePortfolioModal() {
     portfolioModal.classList.remove("is-open");
     portfolioModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
+
+    // If the portfolio modal was opened from the "See More Events" modal,
+    // reopen the See More modal so the user stays inside it.
+    if (isFromSeeMoreModal) {
+        openSeeMoreModal();
+        isFromSeeMoreModal = false;
+    }
 }
 
 portfolioCards.forEach(card => {
     const openCard = () => {
+        // This card is from the main portfolio section (not See More modal)
+        isFromSeeMoreModal = false;
+
         const images = (card.dataset.images || card.dataset.image || card.querySelector("img")?.src || "")
             .split(",")
             .map(image => image.trim())
@@ -359,3 +369,94 @@ if (packageSections.length && packageLinks.length) {
     });
 
 }
+
+/*=====================================
+SEE MORE EVENTS MODAL
+=====================================*/
+
+let isFromSeeMoreModal = false;
+
+const seeMoreModal = document.getElementById("seeMoreModal");
+const seeMoreBtn = document.getElementById("seeMoreBtn");
+const seeMoreClose = document.querySelector(".see-more-modal-close");
+const seeMoreBackdrop = document.querySelector(".see-more-modal-backdrop");
+
+function openSeeMoreModal() {
+    if (!seeMoreModal) return;
+    seeMoreModal.classList.add("is-open");
+    seeMoreModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+}
+
+function closeSeeMoreModal() {
+    if (!seeMoreModal) return;
+    seeMoreModal.classList.remove("is-open");
+    seeMoreModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+if (seeMoreBtn) {
+    seeMoreBtn.addEventListener("click", openSeeMoreModal);
+}
+
+if (seeMoreClose) {
+    seeMoreClose.addEventListener("click", closeSeeMoreModal);
+}
+
+if (seeMoreBackdrop) {
+    seeMoreBackdrop.addEventListener("click", function(e) {
+        if (e.target.matches("[data-see-more-close='true']")) {
+            closeSeeMoreModal();
+        }
+    });
+}
+
+// Close with Escape key (only when portfolio modal is NOT open on top)
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && seeMoreModal && seeMoreModal.classList.contains("is-open") && !portfolioModal.classList.contains("is-open")) {
+        closeSeeMoreModal();
+    }
+});
+
+// Wire portfolio cards inside see-more modal to existing detail modal
+const seeMoreCards = seeMoreModal ? seeMoreModal.querySelectorAll(".portfolio-card") : [];
+seeMoreCards.forEach(card => {
+    const openCard = () => {
+        // Mark that this open comes from the See More modal
+        isFromSeeMoreModal = true;
+
+        const images = (card.dataset.images || card.dataset.image || card.querySelector("img")?.src || "")
+            .split(",")
+            .map(image => image.trim())
+            .filter(Boolean);
+        const title = card.dataset.title || "Featured Event";
+        const description = card.dataset.description || "";
+
+        if (portfolioModalTitle) {
+            portfolioModalTitle.textContent = title;
+        }
+
+        if (portfolioModalText) {
+            portfolioModalText.textContent = description;
+        }
+
+        activePortfolioImages = images;
+        activePortfolioIndex = 0;
+        renderPortfolioImage();
+
+        // Close the see-more modal first so detail modal appears on top
+        closeSeeMoreModal();
+
+        portfolioModal.classList.add("is-open");
+        portfolioModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+    };
+
+    card.addEventListener("click", openCard);
+    card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openCard();
+        }
+    });
+});
